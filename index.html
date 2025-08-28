@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Storyly — Discover Stories</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="assets/img/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <!-- Brand -->
+    <a class="brand" href="index.html" aria-label="Storyly home">
+      <img src="assets/img/logo.svg" alt="" class="brand-logo" />
+      <span class="brand-title">Storyly</span>
+    </a>
+
+    <!-- Search inside header -->
+    <div class="header-search">
+      <div class="search-box">
+        <span class="search-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" 
+               viewBox="0 0 24 24" fill="none" stroke="currentColor" 
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+        <input id="searchInput" class="input" type="text" placeholder="Search stories…" autocomplete="off" />
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="header-actions">
+      <button id="favoritesBtn" class="btn icon" aria-label="Favorites" title="Favorites">♡</button>
+      <button id="themeToggle" class="btn icon" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+      <button class="hamburger" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+ <!-- Hero -->
+<section class="hero fade-in">
+  <div class="container hero-inner">
+    <div class="hero-copy hero-center">
+      <h1>Welcome to Storyly</h1>
+      <p>Where creativity meets imagination. Read, save, and discover premium short stories across genres.</p>
+      <div class="hero-ctas">
+        <a href="#stories" class="btn primary">Browse Stories</a>
+        <a href="#featured" class="btn">Jump to Featured</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- 🎯 Filters + Tags -->
+ <section class="filters-card">
+  <div id="tagsRow" class="chips">
+    <!-- tags are inserted dynamically here -->
+  </div>
+
+  <div class="filter-controls">
+    <select id="lengthFilter">
+      <option value="all">All lengths</option>
+      <option value="short">Short</option>
+      <option value="medium">Medium</option>
+      <option value="long">Long</option>
+    </select>
+
+    <select id="sortFilter">
+      <option value="newest">Sort: Newest</option>
+      <option value="oldest">Sort: Oldest</option>
+      <option value="title">Sort: Title</option>
+    </select>
+  </div>
+</section>
+
+
+  <!-- 🆕 Latest Stories -->
+  <section class="section fade-in" id="latest">
+    <div class="container">
+      <div class="panel">
+        <div class="panel-header"><h3>Latest Stories</h3></div>
+        <div class="slider" id="latestSlider" aria-label="Latest stories"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 📚 All Stories -->
+  <section class="section fade-in" id="stories">
+    <div class="container">
+      <div class="panel">
+        <div class="panel-header">
+          <h3>All Stories</h3>
+          <div id="activeFilterNotice" class="muted" style="margin-top:6px;"></div>
+        </div>
+        <div id="storyList" class="grid"></div>
+      </div>
+    </div>
+  </section>
+<!-- 🔍 Search Results -->
+<section class="section fade-in" id="searchResults">
+  <div class="container">
+    <div class="panel">
+      <div class="panel-header"><h3>Search Results</h3></div>
+      <div id="searchResultsList" class="grid"></div>
+    </div>
+  </div>
+</section>
+
+  <!-- 📖 Reader Panel -->
+  <section class="section reader-wrap fade-in" id="readerSection">
+    <div class="container">
+      <div class="panel">
+        <div class="panel-header"><h3 id="readerTitle">Start Reading</h3></div>
+        <div id="readerPanel" class="reader"><p>Select a story to start reading…</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© 2025 Storyly</p>
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<!-- 📌 Story Card Template -->
+<template id="storyCardTpl">
+  <article class="card">
+    <div class="card-cover" data-cover></div>
+    <div class="card-body">
+      <h4 class="card-title" data-title></h4>
+      <div class="meta"><span data-author></span> • <span data-length></span></div>
+      <div class="tags" data-tags></div>
+      <div class="card-actions">
+        <button class="btn small primary" data-read>Read</button>
+        <button class="btn small subtle" data-share>Share</button>
+        <button class="btn small icon" title="Favorite" data-fav>♡</button>
+      </div>
+    </div>
+  </article>
+</template>
+
+<script src="assets/js/script.js"></script>
+</body>
+</html>
